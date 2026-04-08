@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Doll's House — Act 1 Quiz</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #1a1208;
+    --paper: #f5f0e8;
+    --cream: #ede6d6;
+    --gold: #b8860b;
+    --gold-light: #d4a843;
+    --gold-pale: #f0e4c0;
+    --red: #8b2635;
+    --green: #2d5a3d;
+    --muted: #6b5d4a;
+    --border: rgba(184,134,11,0.25);
+  }
+
+  html { font-size: 16px; }
+
+  body {
+    background-color: var(--paper);
+    background-image:
+      radial-gradient(ellipse at 20% 20%, rgba(184,134,11,0.06) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 80%, rgba(139,38,53,0.05) 0%, transparent 60%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Crect width='4' height='4' fill='%23f5f0e8'/%3E%3Ccircle cx='1' cy='1' r='0.4' fill='rgba(100,80,40,0.07)'/%3E%3C/svg%3E");
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 2rem 1rem 4rem;
+  }
+
+  /* ── HEADER ── */
+  .site-header {
+    width: 100%;
+    max-width: 720px;
+    text-align: center;
+    padding: 3rem 0 2.5rem;
+    position: relative;
+  }
+
+  .ornament {
+    font-size: 1.2rem;
+    color: var(--gold);
+    letter-spacing: 0.5em;
+    display: block;
+    margin-bottom: 0.6rem;
+    opacity: 0.7;
+  }
+
+  .site-header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--ink);
+  }
+
+  .site-header h1 em {
+    font-style: italic;
+    color: var(--red);
+  }
+
+  .subtitle {
+    margin-top: 0.6rem;
+    font-size: 0.9rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 300;
+  }
+
+  .divider {
+    width: 120px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 1.2rem auto 0;
+  }
+
+  /* ── PROGRESS ── */
+  .progress-wrap {
+    width: 100%;
+    max-width: 720px;
+    margin-bottom: 1.5rem;
+  }
+
+  .progress-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.78rem;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .progress-track {
+    height: 3px;
+    background: var(--cream);
+    border-radius: 2px;
+    overflow: hidden;
+    border: 0.5px solid var(--border);
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    border-radius: 2px;
+    transition: width 0.5s cubic-bezier(.4,0,.2,1);
+  }
+
+  /* ── CARD ── */
+  .card {
+    width: 100%;
+    max-width: 720px;
+    background: #faf6ed;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    padding: 2rem 2.5rem;
+    position: relative;
+    box-shadow: 0 2px 24px rgba(100,70,20,0.06), 0 1px 4px rgba(100,70,20,0.04);
+    animation: fadeUp 0.4s ease both;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 6px; left: 6px; right: 6px; bottom: 6px;
+    border: 0.5px solid rgba(184,134,11,0.12);
+    border-radius: 1px;
+    pointer-events: none;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── SECTION TAG ── */
+  .section-tag {
+    display: inline-block;
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 0.5px solid rgba(184,134,11,0.4);
+    padding: 3px 10px;
+    border-radius: 1px;
+    margin-bottom: 1rem;
+    font-weight: 500;
+  }
+
+  .q-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-bottom: 0.4rem;
+    font-style: italic;
+  }
+
+  .q-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 400;
+    line-height: 1.65;
+    color: var(--ink);
+    margin-bottom: 1.5rem;
+  }
+
+  /* ── OPTIONS ── */
+  .options { display: flex; flex-direction: column; gap: 10px; }
+
+  .opt {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 16px;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    background: transparent;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.88rem;
+    color: var(--ink);
+    text-align: left;
+    line-height: 1.55;
+    transition: background 0.15s, border-color 0.15s, transform 0.1s;
+    width: 100%;
+  }
+
+  .opt:hover:not(:disabled) {
+    background: var(--gold-pale);
+    border-color: var(--gold);
+    transform: translateX(3px);
+  }
+
+  .opt-letter {
+    flex-shrink: 0;
+    width: 22px; height: 22px;
+    border: 1px solid currentColor;
+    border-radius: 1px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: var(--muted);
+    transition: background 0.15s, color 0.15s;
+  }
+
+  .opt:hover:not(:disabled) .opt-letter {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: white;
+  }
+
+  .opt.correct {
+    background: #e8f4ec;
+    border-color: var(--green);
+  }
+  .opt.correct .opt-letter {
+    background: var(--green);
+    border-color: var(--green);
+    color: white;
+  }
+
+  .opt.wrong {
+    background: #f7e8ea;
+    border-color: var(--red);
+  }
+  .opt.wrong .opt-letter {
+    background: var(--red);
+    border-color: var(--red);
+    color: white;
+  }
+
+  .opt.reveal {
+    background: #e8f4ec;
+    border-color: var(--green);
+  }
+  .opt.reveal .opt-letter {
+    background: var(--green);
+    border-color: var(--green);
+    color: white;
+  }
+
+  /* ── FEEDBACK ── */
+  .feedback {
+    margin-top: 1.2rem;
+    padding: 1rem 1.2rem;
+    border-radius: 2px;
+    font-size: 0.85rem;
+    line-height: 1.65;
+    display: none;
+    animation: fadeUp 0.3s ease;
+  }
+
+  .feedback.correct {
+    display: block;
+    background: #e8f4ec;
+    border-left: 3px solid var(--green);
+    color: #1e3d28;
+  }
+
+  .feedback.wrong {
+    display: block;
+    background: #f7e8ea;
+    border-left: 3px solid var(--red);
+    color: #5a1a23;
+  }
+
+  .feedback strong {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 0.9rem;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  /* ── NEXT BUTTON ── */
+  .next-btn {
+    margin-top: 1.5rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 24px;
+    background: var(--ink);
+    color: var(--paper);
+    border: none;
+    border-radius: 1px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.15s, transform 0.1s;
+  }
+
+  .next-btn:hover { background: var(--red); transform: translateY(-1px); }
+  .next-btn:active { transform: translateY(0); }
+
+  .next-btn .arrow {
+    font-size: 1rem;
+    transition: transform 0.15s;
+  }
+  .next-btn:hover .arrow { transform: translateX(3px); }
+
+  /* ── SCORE ── */
+  .score-card {
+    width: 100%;
+    max-width: 720px;
+    background: #faf6ed;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    padding: 3rem 2.5rem;
+    text-align: center;
+    box-shadow: 0 2px 24px rgba(100,70,20,0.06);
+    animation: fadeUp 0.5s ease;
+    position: relative;
+  }
+
+  .score-card::before {
+    content: '';
+    position: absolute;
+    top: 6px; left: 6px; right: 6px; bottom: 6px;
+    border: 0.5px solid rgba(184,134,11,0.12);
+    pointer-events: none;
+  }
+
+  .score-display {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.5rem, 10vw, 5.5rem);
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+    margin: 0.5rem 0;
+  }
+
+  .score-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.5rem;
+  }
+
+  .score-message {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.1rem;
+    color: var(--ink);
+    margin: 1rem 0 1.5rem;
+    line-height: 1.6;
+  }
+
+  .score-sub {
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-bottom: 2rem;
+  }
+
+  .restart-btn {
+    padding: 12px 32px;
+    background: transparent;
+    color: var(--ink);
+    border: 1px solid var(--ink);
+    border-radius: 1px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .restart-btn:hover {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  /* ── SCORE BREAKDOWN ── */
+  .breakdown {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+    gap: 8px;
+    margin: 1.5rem 0;
+  }
+
+  .breakdown-item {
+    padding: 8px 4px;
+    border: 0.5px solid var(--border);
+    border-radius: 2px;
+    font-size: 0.72rem;
+    color: var(--muted);
+    text-align: center;
+    background: var(--cream);
+  }
+
+  .breakdown-item .mark {
+    font-size: 1rem;
+    display: block;
+    margin-bottom: 3px;
+  }
+
+  .mark-correct { color: var(--green); }
+  .mark-wrong { color: var(--red); }
+
+  /* ── QUOTE DECORATION ── */
+  .quote-deco {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 0.85rem;
+    color: var(--muted);
+    text-align: center;
+    margin-top: 2rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+    opacity: 0.8;
+  }
+
+  @media (max-width: 600px) {
+    .card, .score-card { padding: 1.5rem 1.25rem; }
+    .site-header { padding: 1.5rem 0 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <span class="ornament">✦ ✦ ✦</span>
+  <h1><em>A Doll's House</em></h1>
+  <p class="subtitle">Act I &nbsp;·&nbsp; Practice Quiz &nbsp;·&nbsp; 10 Questions</p>
+  <div class="divider"></div>
+</header>
+
+<div class="progress-wrap" id="progress-wrap">
+  <div class="progress-meta">
+    <span id="prog-label">Question 1 of 10</span>
+    <span id="prog-score">Score: 0</span>
+  </div>
+  <div class="progress-track">
+    <div class="progress-fill" id="prog-fill" style="width:0%"></div>
+  </div>
+</div>
+
+<div id="quiz-area"></div>
+
+<p class="quote-deco" id="footer-quote">"I have been performing tricks for you, Torvald." — Nora Helmer</p>
+
+<script>
+const questions = [
+  {
+    section: "Setting & Context",
+    q: "At what time of year does Act 1 of A Doll's House open, and why is this setting significant?",
+    opts: [
+      "Midsummer — symbolising freedom and warmth in the Helmer household",
+      "Christmas Eve — creating an ironic contrast between festive domesticity and hidden tension",
+      "New Year's Day — marking a new chapter for Torvald's career at the bank",
+      "Easter Sunday — representing themes of sacrifice and renewal"
+    ],
+    correct: 1,
+    feedback: "The play opens on Christmas Eve, a time associated with warmth, family, and generosity. Ibsen uses this deliberately — the cheerful festive surface masks Nora's secret debt, Torvald's controlling behaviour, and the brewing conflict with Krogstad. The setting deepens the dramatic irony."
+  },
+  {
+    section: "Character — Nora",
+    q: "When Nora secretly hides the macaroons and wipes her mouth before Torvald enters, what does Ibsen's stage direction reveal?",
+    opts: [
+      "Nora feels guilty about overspending on food during Christmas",
+      "Nora is silently defying Torvald's domestic rules, foreshadowing her much larger secret",
+      "Nora is preparing to confess her debt to Torvald before the new year",
+      "Nora is trying to hide evidence of her visit from Mrs. Linde"
+    ],
+    correct: 1,
+    feedback: "Torvald has forbidden Nora from eating macaroons. Her small, furtive act of concealment mirrors the play's central secret — the forged loan — and establishes that Nora has learned to manage a double life under Torvald's control. It is a quiet but powerful piece of dramatic staging."
+  },
+  {
+    section: "Character — Torvald",
+    q: "Torvald refers to Nora as 'my little lark', 'my little squirrel', and 'featherhead'. What do these nicknames collectively reveal about his attitude toward her?",
+    opts: [
+      "He is playfully affectionate and treats Nora as a genuine equal in marriage",
+      "He infantilises Nora, viewing her as a charming but childlike possession rather than an equal",
+      "He admires Nora's resourcefulness and financial independence",
+      "He is mocking Nora in front of their children and household staff"
+    ],
+    correct: 1,
+    feedback: "Every nickname Torvald uses is diminutive and animal-like — they reduce Nora to something cute, small, and domesticated. This reflects the Victorian patriarchal view of wives as dependents to be kept and indulged. Ibsen uses Torvald's language to critique, not celebrate, this power imbalance."
+  },
+  {
+    section: "Theme — Money & Control",
+    q: "Why does Nora argue at the start of Act 1 that the family can now spend more freely?",
+    opts: [
+      "She has secretly received a large inheritance from a relative",
+      "She has just finished repaying the final instalment of her loan to Krogstad",
+      "Torvald is about to take up a well-paid managerial position at the bank",
+      "Dr. Rank has offered the Helmers significant financial support"
+    ],
+    correct: 2,
+    feedback: "Torvald has been appointed manager of the bank, which means a substantially higher salary from the New Year. Nora uses this to justify her Christmas spending, arguing they no longer need to economise. This also sets up dramatic irony — she is still secretly repaying a debt Torvald knows nothing about."
+  },
+  {
+    section: "Plot — The Secret Loan",
+    q: "Why did Nora borrow money from Krogstad, and what illegal act did she commit in securing the loan?",
+    opts: [
+      "To settle family gambling debts; she bribed a government official",
+      "To fund a trip to Italy that saved Torvald's life when he was gravely ill; she forged her father's signature",
+      "To help Mrs. Linde's failing business; she signed a false contract in Torvald's name",
+      "To buy Christmas presents for the household; she used Torvald's signature without his knowledge"
+    ],
+    correct: 1,
+    feedback: "Nora borrowed the money to take Torvald abroad to Italy, where the climate helped him recover from a serious illness. To secure the loan without Torvald's knowledge, she forged her dying father's signature — an act of fraud under Norwegian law that Krogstad later uses to blackmail her."
+  },
+  {
+    section: "Character — Krogstad",
+    q: "What does Krogstad threaten to do if Nora refuses to help him keep his position at the bank?",
+    opts: [
+      "Report her forgery directly to the police and have her arrested immediately",
+      "Reveal the secret loan and the forged signature to Torvald",
+      "Publish the story in the local newspaper to humiliate the Helmer family",
+      "Pursue legal custody of the Helmer children as leverage against Nora"
+    ],
+    correct: 1,
+    feedback: "Krogstad threatens to expose Nora's secret — the loan and the forgery — to Torvald. He knows that Torvald's professional reputation, and Nora's entire domestic world, would collapse if the truth came out. It is a calculated act of blackmail that drives the central tension of the play."
+  },
+  {
+    section: "Theme — Law & Morality",
+    q: "Krogstad says: 'The law does not concern itself with motives.' What does this line reveal about Nora's situation and Ibsen's wider critique?",
+    opts: [
+      "Krogstad is incorrect — Norwegian law at the time did account for mitigating circumstances",
+      "Even though Nora forged the signature out of love to save Torvald, the law treats her act as a crime regardless of intention",
+      "Nora's noble motive means a judge would find her innocent if she were tried in court",
+      "This line shows that Krogstad privately sympathises with Nora but is forced to act against her"
+    ],
+    correct: 1,
+    feedback: "This is one of the play's most important lines. It highlights the tension between legal guilt and moral intention. Nora acted out of love, yet the law cannot see that. Ibsen also critiques the legal system — women in 19th-century Norway had almost no legal independence, yet they were held to the same legal standards as men."
+  },
+  {
+    section: "Character — Mrs. Linde",
+    q: "What is the primary dramatic purpose of Mrs. Linde's arrival in Act 1?",
+    opts: [
+      "She arrives specifically to warn Nora that Krogstad is planning to expose her forgery",
+      "Her visit gives Nora a confidante to reveal the secret loan to, while also contrasting two very different women's lives",
+      "She comes to borrow money from Torvald to repay debts from her late husband",
+      "She serves as Dr. Rank's romantic partner visiting the household for the festive season"
+    ],
+    correct: 1,
+    feedback: "Mrs. Linde functions as a narrative device and a foil to Nora. Her visit allows Ibsen to reveal the backstory of the loan through natural dialogue. She also contrasts with Nora — she has survived poverty and loss through her own labour, while Nora has lived in gilded dependency. Her arrival at the bank also indirectly triggers the conflict with Krogstad."
+  },
+  {
+    section: "Dramatic Technique",
+    q: "At the end of Act 1, Torvald is cheerfully entertaining guests while Nora silently grapples with Krogstad's threat. What dramatic technique does this best illustrate?",
+    opts: [
+      "Soliloquy — Nora speaks her inner turmoil directly to the audience",
+      "Dramatic irony — the audience is aware of Nora's crisis while Torvald remains completely oblivious",
+      "Flashback — the audience is reminded of the events leading to Nora's debt",
+      "Foreshadowing — hinting that Torvald will confront Nora about spending before the act ends"
+    ],
+    correct: 1,
+    feedback: "This is a textbook example of dramatic irony. The audience knows the full weight of Krogstad's threat and Nora's fragile position, while Torvald cheerfully plays the role of successful husband. This gap between what the audience knows and what Torvald knows creates sustained dramatic tension throughout Act 1."
+  },
+  {
+    section: "Essay Skills — PEEL",
+    q: "Which of the following is the strongest Point sentence (P) for a PEEL paragraph arguing that Torvald's nicknames expose Victorian gender inequality?",
+    opts: [
+      "Torvald calls Nora 'my little lark' and 'my little squirrel' when she arrives home.",
+      "Ibsen uses Torvald's diminutive, animalistic nicknames for Nora to expose how Victorian patriarchy reduced wives to charming but voiceless possessions.",
+      "In the 19th century, women in Norway had very limited legal and social rights compared to men.",
+      "The audience can tell from this scene that Torvald does not truly respect or listen to Nora."
+    ],
+    correct: 1,
+    feedback: "A strong Point sentence names the technique, the author's intent, and the thematic argument — all in one claim. Option B does exactly this: it identifies the technique (diminutive, animalistic nicknames), names the author (Ibsen), and makes a specific argument about Victorian patriarchy. The other options are either purely descriptive, too vague, or too general."
+  }
+];
+
+let current = 0, score = 0, answered = false, results = [];
+
+function render() {
+  const area = document.getElementById('quiz-area');
+  if (current >= questions.length) { showScore(); return; }
+
+  const q = questions[current];
+  const pct = (current / questions.length) * 100;
+  document.getElementById('prog-fill').style.width = pct + '%';
+  document.getElementById('prog-label').textContent = `Question ${current + 1} of ${questions.length}`;
+  document.getElementById('prog-score').textContent = `Score: ${score}`;
+
+  area.innerHTML = `
+    <div class="card" id="qcard">
+      <span class="section-tag">${q.section}</span>
+      <p class="q-number">Question ${current + 1}</p>
+      <p class="q-text">${q.q}</p>
+      <div class="options" id="opts">
+        ${q.opts.map((o, i) => `
+          <button class="opt" onclick="choose(${i})" id="opt${i}">
+            <span class="opt-letter">${String.fromCharCode(65+i)}</span>
+            <span>${o}</span>
+          </button>`).join('')}
+      </div>
+      <div class="feedback" id="feedback"></div>
+    </div>
+  `;
+  answered = false;
+}
+
+function choose(i) {
+  if (answered) return;
+  answered = true;
+  const q = questions[current];
+  const fb = document.getElementById('feedback');
+
+  document.querySelectorAll('.opt').forEach((b, idx) => {
+    b.disabled = true;
+    if (idx === q.correct) b.classList.add(i === q.correct ? 'correct' : 'reveal');
+    else if (idx === i) b.classList.add('wrong');
+  });
+
+  const isCorrect = i === q.correct;
+  if (isCorrect) score++;
+  results.push(isCorrect);
+
+  fb.className = `feedback ${isCorrect ? 'correct' : 'wrong'}`;
+  fb.innerHTML = `<strong>${isCorrect ? '✓ Correct' : '✗ Incorrect'}</strong>${q.feedback}`;
+
+  const card = document.getElementById('qcard');
+  const nextLabel = current < questions.length - 1 ? 'Next Question' : 'See My Results';
+  card.insertAdjacentHTML('beforeend', `
+    <button class="next-btn" onclick="next()">
+      ${nextLabel} <span class="arrow">→</span>
+    </button>
+  `);
+
+  document.getElementById('prog-score').textContent = `Score: ${score}`;
+}
+
+function next() { current++; render(); }
+
+function showScore() {
+  document.getElementById('prog-fill').style.width = '100%';
+  document.getElementById('prog-label').textContent = 'Complete';
+  document.getElementById('prog-score').textContent = `Final Score: ${score}/${questions.length}`;
+
+  const pct = Math.round((score / questions.length) * 100);
+  let message, sub;
+
+  if (pct === 100) {
+    message = '"I have been performing tricks for you" — but not today. A perfect score.';
+    sub = 'Exceptional command of the text, themes, and dramatic technique.';
+  } else if (pct >= 80) {
+    message = 'A strong performance — Nora herself would be impressed.';
+    sub = 'Review the explanations for any missed questions to deepen your analysis.';
+  } else if (pct >= 60) {
+    message = 'A solid foundation. Re-read Act 1 with close attention to the key scenes.';
+    sub = 'Focus on character motivation, theme, and Ibsen\'s dramatic techniques.';
+  } else {
+    message = '"Is that my little lark?" — Go back and re-read Act 1 carefully.';
+    sub = 'Work through the explanations for each question before trying again.';
+  }
+
+  const breakdownHTML = results.map((r, i) => `
+    <div class="breakdown-item">
+      <span class="mark ${r ? 'mark-correct' : 'mark-wrong'}">${r ? '✓' : '✗'}</span>
+      Q${i+1}
+    </div>
+  `).join('');
+
+  document.getElementById('quiz-area').innerHTML = `
+    <div class="score-card">
+      <p class="score-label">Your score</p>
+      <div class="score-display">${score}<span style="font-size:0.45em;color:var(--muted)">/${questions.length}</span></div>
+      <p class="score-message">${message}</p>
+      <p class="score-sub">${sub}</p>
+      <div class="breakdown">${breakdownHTML}</div>
+      <button class="restart-btn" onclick="restart()">Try Again</button>
+    </div>
+  `;
+}
+
+function restart() {
+  current = 0; score = 0; answered = false; results = [];
+  render();
+}
+
+render();
+</script>
+</body>
+</html>
